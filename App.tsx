@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
-import { Environment, ContactShadows } from '@react-three/drei';
+import { Environment, ContactShadows, OrbitControls } from '@react-three/drei';
 import { CustomDice } from './components/CustomDice';
 import * as THREE from 'three';
 
@@ -11,7 +11,19 @@ const SceneSetup: React.FC = () => {
 		// Ensure the camera looks at the center where the dice is
 		camera.lookAt(0, 0, 0);
 	}, [camera]);
-	return null;
+	return (
+		<>
+			{/* OrbitControls for zoom only - rotation and panning disabled to preserve dice interaction */}
+			<OrbitControls
+				enableRotate={false}
+				enablePan={false}
+				enableZoom={true}
+				minDistance={15}
+				maxDistance={50}
+				zoomSpeed={1.2}
+			/>
+		</>
+	);
 };
 
 const App: React.FC = () => {
