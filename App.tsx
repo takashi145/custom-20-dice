@@ -37,7 +37,10 @@ const App: React.FC = () => {
 				console.error("Failed to parse saved faces", e);
 			}
 		}
-		return Array(20).fill({ text: '', color: '#ffffff' });
+		return [
+			...Array(19).fill({ text: '当たり', color: '#ffffff' }),
+			{ text: 'はずれ', color: '#ff3333' }
+		];
 	});
 
 	const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -65,7 +68,10 @@ const App: React.FC = () => {
 
 	const handleReset = () => {
 		if (window.confirm('Are you sure you want to reset all settings?')) {
-			const defaultFaces = Array(20).fill({ text: '', color: '#ffffff' });
+			const defaultFaces = [
+				...Array(19).fill({ text: '当たり', color: '#ffffff' }),
+				{ text: 'はずれ', color: '#ff3333' }
+			];
 			setFaces(defaultFaces);
 			localStorage.removeItem('dice_faces');
 		}

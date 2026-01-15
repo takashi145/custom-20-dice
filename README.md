@@ -1,1 +1,1 @@
-# Custom Dice 3D
+# Dice20
