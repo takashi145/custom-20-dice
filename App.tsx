@@ -1,9 +1,8 @@
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Environment, ContactShadows, OrbitControls } from '@react-three/drei';
-import { CustomDice } from './components/CustomDice';
-import * as THREE from 'three';
+import { CustomDice, CustomDiceRef } from './components/CustomDice';
 
 const SceneSetup: React.FC = () => {
 	const { camera } = useThree();
@@ -27,6 +26,8 @@ const SceneSetup: React.FC = () => {
 };
 
 const App: React.FC = () => {
+	const diceRef = useRef<CustomDiceRef>(null);
+
 	// Initialize state from localStorage or default
 	const [faces, setFaces] = useState<{ text: string; color: string }[]>(() => {
 		const saved = localStorage.getItem('dice_faces');
@@ -89,7 +90,7 @@ const App: React.FC = () => {
 					<spotLight position={[5, 25, 5]} angle={0.3} penumbra={1} intensity={2} castShadow />
 					<pointLight position={[-10, 10, -10]} intensity={1} color="#a5b4fc" />
 
-					<CustomDice faces={faces} />
+					<CustomDice ref={diceRef} faces={faces} />
 
 					{/* Floor Shadow */}
 					<ContactShadows position={[0, 0.01, 0]} opacity={0.6} scale={60} blur={2.5} far={4} color="#000000" />
@@ -97,6 +98,14 @@ const App: React.FC = () => {
 					<Environment preset="city" />
 				</Canvas>
 			</div>
+
+			{/* Roll Button */}
+			<button
+				className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 px-8 py-3 bg-indigo-600 text-white font-bold rounded-full hover:bg-indigo-500 transition-colors shadow-lg"
+				onClick={() => diceRef.current?.roll()}
+			>
+				Roll
+			</button>
 
 			{/* Settings Button */}
 			<button

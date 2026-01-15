@@ -1,5 +1,5 @@
 
-import React, { useRef, useMemo, useCallback, useEffect } from 'react';
+import React, { useRef, useMemo, useCallback, useEffect, useImperativeHandle, forwardRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { Icosahedron } from '@react-three/drei';
@@ -11,9 +11,45 @@ interface CustomDiceProps {
 	faces: { text: string; color: string }[];
 }
 
-export const CustomDice: React.FC<CustomDiceProps> = ({ faces }) => {
+export interface CustomDiceRef {
+	roll: () => void;
+}
+
+export const CustomDice = forwardRef<CustomDiceRef, CustomDiceProps>(({ faces }, ref) => {
 	const meshRef = useRef<THREE.Group>(null);
 	const { camera } = useThree();
+
+	// Expose roll function to parent
+	useImperativeHandle(ref, () => ({
+		roll: () => {
+			if (!meshRef.current) return;
+			const p = physics.current;
+			const mesh = meshRef.current;
+
+			// Reset state
+			p.isDragging = false;
+			p.isSettling = false;
+			p.targetQuaternion = null;
+
+			// Lift dice up
+			mesh.position.set(0, 8, 0);
+
+			// Random velocity
+			p.velocity.set(
+				(Math.random() - 0.5) * 10,
+				5,
+				(Math.random() - 0.5) * 10
+			);
+
+			// Random spin
+			const spinForce = 50;
+			p.angularVelocity.set(
+				(Math.random() - 0.5) * spinForce,
+				(Math.random() - 0.5) * spinForce,
+				(Math.random() - 0.5) * spinForce
+			);
+		}
+	}));
 
 	// Constants
 	const RADIUS = 2.5;
@@ -268,5 +304,5 @@ export const CustomDice: React.FC<CustomDiceProps> = ({ faces }) => {
 			</group>
 		</group>
 	);
-};
+});
 
