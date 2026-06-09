@@ -1,5 +1,5 @@
 
-export const FONT_URL = 'https://fonts.gstatic.com/ea/notosansjp/v5/NotoSansJP-Bold.woff';
+export const FONT_URL = '/fonts/NotoSansJP-Bold.ttf';
 
 export const COLORS = {
   DIE_BODY: '#0a0a0a', // Very dark gray/black
